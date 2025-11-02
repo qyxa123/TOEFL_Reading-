@@ -1,0 +1,462 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(135deg, #c8e6c9 0%, #aed581 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* 欢迎页面样式 */
+.welcome-container {
+    width: 100%;
+    max-width: 800px;
+}
+
+.welcome-card {
+    background: #f1f8e9;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.welcome-card h1 {
+    text-align: center;
+    color: #558b2f;
+    margin-bottom: 30px;
+    font-size: 2.5em;
+}
+
+.instructions {
+    margin-bottom: 30px;
+}
+
+.instructions h2 {
+    color: #333;
+    margin-bottom: 25px;
+    font-size: 1.5em;
+}
+
+.instruction-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #e8f5e9;
+    border-radius: 10px;
+    transition: transform 0.2s;
+}
+
+.instruction-item:hover {
+    transform: translateX(5px);
+}
+
+.instruction-item .icon {
+    font-size: 2em;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+.instruction-item h3 {
+    color: #689f38;
+    margin-bottom: 5px;
+    font-size: 1.2em;
+}
+
+.instruction-item p {
+    color: #666;
+    line-height: 1.6;
+}
+
+.instruction-item strong {
+    color: #558b2f;
+    background: #e8f5e9;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.start-button {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.2em;
+    background: linear-gradient(135deg, #7cb342 0%, #689f38 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-weight: bold;
+}
+
+.start-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(124, 179, 66, 0.4);
+}
+
+.start-button:active {
+    transform: translateY(0);
+}
+
+/* 学习页面样式 */
+.study-container {
+    width: 100%;
+    max-width: 900px;
+    background: #f1f8e9;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    min-height: 500px;
+    box-sizing: border-box;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    color: #558b2f;
+    margin-bottom: 10px;
+}
+
+.progress {
+    color: #666;
+    font-size: 0.9em;
+}
+
+.sentence-container {
+    margin-bottom: 30px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.sentence-display {
+    font-size: 1.1em;
+    line-height: 1.6;
+    color: #2e7d32;
+    padding: 20px;
+    background: #e8f5e9;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    min-height: 100px;
+    display: block;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
+    box-sizing: border-box;
+    text-align: left;
+    overflow: visible;
+}
+
+/* 响应式字体大小 */
+@media (max-width: 768px) {
+    .sentence-display {
+        font-size: 1em;
+        padding: 15px;
+    }
+    
+    .study-container {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .sentence-display {
+        font-size: 0.95em;
+        padding: 12px;
+        line-height: 1.5;
+    }
+    
+    .study-container {
+        padding: 15px;
+    }
+}
+
+.word {
+    display: inline;
+    padding: 2px 4px;
+    margin: 0 2px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    border-radius: 4px;
+    position: relative;
+    white-space: normal;
+    word-break: normal;
+    hyphens: auto;
+}
+
+.word:hover {
+    background-color: #c5e1a5;
+}
+
+.word-tooltip {
+    position: absolute;
+    bottom: calc(100% + 5px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.8em;
+    white-space: nowrap;
+    z-index: 1000;
+    display: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    pointer-events: none;
+}
+
+.word-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: #333;
+}
+
+.word:hover .word-tooltip {
+    display: block;
+}
+
+.translation-container {
+    padding: 20px;
+    background: #fff9c4;
+    border-left: 4px solid #fbc02d;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    display: none;
+}
+
+.translation-container.show {
+    display: block;
+    animation: fadeIn 0.3s;
+}
+
+.translation-container h3 {
+    color: #f57f17;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+.translation-text {
+    color: #827717;
+    font-size: 1.2em;
+    line-height: 1.6;
+}
+
+.original-translation {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.api-translation-label {
+    color: #689f38;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+.api-translation {
+    display: block;
+    color: #558b2f;
+    font-style: italic;
+    margin-top: 4px;
+}
+
+.loading-text {
+    color: #999;
+    font-style: italic;
+}
+
+.error-text {
+    color: #d32f2f;
+}
+
+.translation-actions {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 0.85em;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.btn {
+    padding: 12px 30px;
+    font-size: 1em;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #7cb342 0%, #689f38 100%);
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(124, 179, 66, 0.4);
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: #5a6268;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.loading {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+}
+
+.loading-spinner {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #667eea;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.error-message {
+    background: #f8d7da;
+    color: #721c24;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border-left: 4px solid #dc3545;
+}
+
+.back-button {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    padding: 10px 20px;
+    background: #f1f8e9;
+    color: #558b2f;
+    border: 2px solid #689f38;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.back-button:hover {
+    background: #689f38;
+    color: white;
+}
+
+/* 文件上传区域样式 */
+.upload-container {
+    background: #e8f5e9;
+    padding: 30px;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+.upload-container h2 {
+    color: #558b2f;
+    margin-bottom: 15px;
+}
+
+.upload-container p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.upload-inputs {
+    margin-bottom: 20px;
+}
+
+.upload-item {
+    margin-bottom: 15px;
+}
+
+.upload-item label {
+    display: block;
+    color: #333;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.upload-item input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    border: 2px dashed #689f38;
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.upload-item input[type="file"]:hover {
+    border-color: #7cb342;
+    background: #f1f8e9;
+}
+
+.upload-tip {
+    margin-top: 15px;
+    padding: 10px;
+    background: #e8f5e9;
+    border-radius: 6px;
+    color: #558b2f;
+    font-size: 0.9em;
+    text-align: center;
+}
+
+.error-message code {
+    background: #fff3cd;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    color: #856404;
+}
+

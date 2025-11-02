@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>托福阅读逐句学习 - 学习页面</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 使用CDN引入mammoth.js来解析docx文件 -->
+    <script src="https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js"></script>
+</head>
+<body>
+    <a href="index.html" class="back-button">← 返回首页</a>
+    <div class="study-container">
+        <div class="header">
+            <h1>📚 托福阅读逐句学习</h1>
+            <div class="progress" id="progress">加载中...</div>
+        </div>
+
+        <div id="loading" class="loading">
+            <div class="loading-spinner"></div>
+            <p>正在加载文章...</p>
+        </div>
+
+        <div id="error" class="error-message" style="display: none;"></div>
+
+        <!-- 文件上传区域 -->
+        <div id="upload-area" style="display: none;">
+            <div class="upload-container">
+                <h2>📁 上传文档</h2>
+                <p>请上传英文和中文对照的docx文档：</p>
+                <div class="upload-inputs">
+                    <div class="upload-item">
+                        <label for="english-file">📄 英文文档（.docx）：</label>
+                        <input type="file" id="english-file" accept=".docx" />
+                    </div>
+                    <div class="upload-item">
+                        <label for="chinese-file">📄 中文文档（.docx）：</label>
+                        <input type="file" id="chinese-file" accept=".docx" />
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="loadUploadedFiles()">🚀 开始学习</button>
+                <p class="upload-tip">💡 提示：中文文档可选，如果没有中文文档，系统会使用API自动翻译</p>
+            </div>
+        </div>
+
+        <div id="study-content" style="display: none;">
+            <div class="sentence-container">
+                <div class="sentence-display" id="sentence-display">
+                    <!-- 句子将显示在这里 -->
+                </div>
+            </div>
+
+            <div class="translation-container" id="translation-container">
+                <h3>中文翻译：</h3>
+                <div class="translation-text" id="translation-text"></div>
+                <div class="translation-actions">
+                    <button class="btn btn-secondary btn-sm" id="refresh-translation-btn" onclick="refreshTranslation()" title="刷新API翻译">
+                        🔄 刷新翻译
+                    </button>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button class="btn btn-secondary" id="prev-btn" onclick="previousSentence()">上一句</button>
+                <button class="btn btn-primary" id="next-btn" onclick="nextSentence()">下一句</button>
+                <button class="btn btn-secondary" id="speak-btn" onclick="toggleSpeak()">🔊 朗读</button>
+                <button class="btn btn-secondary" id="stop-btn" onclick="stopSpeak()" style="display: none;">⏹️ 停止</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
